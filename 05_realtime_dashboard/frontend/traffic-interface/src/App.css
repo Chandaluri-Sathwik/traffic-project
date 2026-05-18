@@ -1,0 +1,414 @@
+/* .App {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width:100%;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+------------------------------------------- */
+
+/* Updated css is below, u can revert back to the old which is above */
+
+/* ---- THEME VARIABLES ---- */
+:root {
+  /* Color constants used by both themes */
+  --color-green: #4CAF50;
+  --color-orange: #FF9800;
+  --color-red: #FF5252;
+}
+
+.light {
+  --bg-main: #f0f2f5;
+  --bg-header: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-element: #fdfdfd;
+  --bg-element-hover: #f1f1f1;
+  --bg-critical: #fff0f0;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark {
+  --bg-main: #000000;
+  --bg-header: #121212;
+  --bg-sidebar: #121212;
+  --bg-element: #1e1e1e;
+  --bg-element-hover: #2a2a2a;
+  --bg-critical: #220000;
+  --text-primary: #e0e0e0;
+  --text-secondary: #888888;
+  --border-color: #333333;
+  --shadow-color: rgba(255, 255, 255, 0.05);
+}
+
+
+/* ---- GENERAL LAYOUT & STYLES ---- */
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  overflow: hidden;
+}
+
+.dashboard-container {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* ---- HEADER ---- */
+.header {
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-header);
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 5px var(--shadow-color);
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-weight: bold;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 35px;
+  margin-right: 12px;
+  border-radius: 4px;
+}
+
+.header-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.control-button {
+  padding: 8px 16px;
+  color: var(--text-primary);
+  background-color: var(--bg-element);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-button:hover {
+  background-color: var(--bg-element-hover);
+}
+
+.theme-switcher {
+  font-size: 16px;
+  padding: 8px 12px;
+}
+
+
+/* ---- MAIN CONTENT AREA ---- */
+.main-content {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 60px);
+}
+
+.map-area {
+  flex: 3;
+  min-width: 70%;
+}
+
+
+/* ---- SIDEBAR ---- */
+.sidebar {
+  flex: 1;
+  min-width: 25%;
+  max-width: 400px;
+  padding: 20px;
+  background-color: var(--bg-sidebar);
+  overflow-y: auto;
+  border-left: 1px solid var(--border-color);
+}
+
+.sidebar-title {
+  margin-top: 0;
+  color: var(--text-primary);
+}
+
+.sidebar-subtitle {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+  margin-top: 25px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.no-alerts-message {
+  color: var(--color-green);
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+
+/* ---- SIDEBAR: NETWORK STATUS BOX ---- */
+.network-status-box {
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-element);
+}
+
+.box-title {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+
+.status-percentages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.status-bar-container {
+  display: flex;
+  height: 15px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.total-segments-text {
+  margin: 10px 0 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+
+/* ---- SIDEBAR: ALERT ITEMS ---- */
+.alert-item {
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-element);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.alert-item:hover {
+  background-color: var(--bg-element-hover);
+}
+
+.alert-item.selected {
+  border-color: var(--color-orange);
+}
+
+.alert-item.critical {
+  background-color: var(--bg-critical);
+  border-color: var(--color-red);
+}
+
+.critical-banner {
+  color: #fff;
+  background-color: var(--color-red);
+  padding: 4px 8px;
+  border-radius: 3px;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 14px;
+  box-shadow: 0 0 8px var(--color-red);
+}
+
+.alert-title {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.alert-details {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.current-time {
+  font-weight: bold;
+  color: var(--color-red); /* Always red to draw attention */
+}
+.light .current-time {
+   color: #d92d20; /* Darker red for light theme */
+}
+
+.alert-increase {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+
+/* ---- NEW STYLES for Alert Item with Navigation ---- */
+
+/* Make the alert item a flex container to position content and button */
+.alert-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px; /* Adds a little space between content and button */
+}
+
+/* A new container for all the text content */
+.alert-content {
+  flex-grow: 1; /* Allows the text content to take up available space */
+}
+
+
+/* Styles for the new navigation button */
+.navigate-button {
+  flex-shrink: 0; /* Prevents the button from shrinking */
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.navigate-button:hover {
+  background-color: var(--color-orange);
+  color: #fff;
+  border-color: var(--color-orange);
+  transform: scale(1.1);
+}
+/* Add this to your main CSS file (e.g., App.css) */
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Adds space between all control items */
+}
+
+.control-group.tolerance-slider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ccc;
+    background-color: #333;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: 1px solid #555;
+}
+
+.light .control-group.tolerance-slider {
+    color: #333;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+}
+
+.tolerance-slider label {
+    font-size: 0.9em;
+    font-weight: 500;
+    white-space: nowrap; /* Prevents the label from wrapping */
+}
+
+.slider {
+    -webkit-appearance: none;
+    width: 120px;
+    height: 8px;
+    background: #555;
+    outline: none;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+    border-radius: 5px;
+}
+
+.light .slider {
+    background: #ccc;
+}
+
+.slider:hover {
+    opacity: 1;
+}
+
+/* Slider Thumb styling */
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #FF9800; /* Orange color to stand out */
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #333;
+}
+
+.light .slider::-webkit-slider-thumb {
+    border: 2px solid #fff;
+}
+
+.slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #FF9800;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #333;
+}

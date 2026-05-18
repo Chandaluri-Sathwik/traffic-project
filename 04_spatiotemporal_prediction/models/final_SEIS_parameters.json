@@ -1,0 +1,80 @@
+{
+    "AM_PEAK": {
+        "Cluster_0": {
+            "beta": 0.0,
+            "sigma": -1,
+            "mu": 0.16027571462961165,
+            "upstream_weight": 0.5
+        },
+        "Cluster_1": {
+            "beta": 0.0,
+            "sigma": -1,
+            "mu": 1.39727732831042,
+            "upstream_weight": 0.5
+        },
+        "Cluster_2": {
+            "beta": 0.37705598678402585,
+            "sigma": -1,
+            "mu": 1.1005748533956405,
+            "upstream_weight": 0.5
+        },
+        "Cluster_3": {
+            "beta": 0.0,
+            "sigma": -1,
+            "mu": 1.5960074302812557,
+            "upstream_weight": 0.5
+        }
+    },
+    "MID_DAY": {
+        "Cluster_0": {
+            "beta": 0.06252853301348285,
+            "sigma": -1,
+            "mu": 0.06252853301348285,
+            "upstream_weight": 0.5
+        },
+        "Cluster_1": {
+            "beta": 0.09999999596768912,
+            "sigma": -1,
+            "mu": 0.09999999596768912,
+            "upstream_weight": 0.5
+        },
+        "Cluster_2": {
+            "beta": 0.0,
+            "sigma": -1,
+            "mu": 1.224743696006427,
+            "upstream_weight": 0.5
+        },
+        "Cluster_3": {
+            "beta": 0.08595494914046106,
+            "sigma": -1,
+            "mu": 1.0010753617722772,
+            "upstream_weight": 0.5
+        }
+    },
+    "PM_PEAK": {
+        "Cluster_0": {
+            "beta": 0.3215901710311216,
+            "sigma": -1,
+            "mu": 0.9201120381758422,
+            "upstream_weight": 0.5
+        },
+        "Cluster_1": {
+            "beta": 0.07893095825615101,
+            "sigma": -1,
+            "mu": 1.099740794030887,
+            "upstream_weight": 0.5
+        },
+        "Cluster_2": {
+            "beta": 0.008076729809992678,
+            "sigma": -1,
+            "mu": 0.9618657311145963,
+            "upstream_weight": 0.5
+        },
+        "Cluster_3": {
+            "beta": 0.13558755801723968,
+            "sigma": -1,
+            "mu": 24.83113445285572,
+            "upstream_weight": 0.5
+        }
+    }
+}

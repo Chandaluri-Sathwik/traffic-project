@@ -1,0 +1,12 @@
+Road into Ponniamman
+13.018624, 80.240153  13.018144, 80.241101
+Road into Ponniamman 2 bigger
+13.018690, 80.239168  13.018144, 80.241101
+
+Gandhi Mandapan Road
+13.019200, 80.241558  13.018123, 80.241229
+Gandhi Mandapan Road opposite road
+13.017455, 80.240939  13.016977, 80.240815
+
+Ponniamman Koil St
+13.017813, 80.241690  13.017652, 80.241908
